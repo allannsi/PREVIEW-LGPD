@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canal Institucional LGPD | 23º Tabelião de Notas</title>
+  <meta name="description" content="Canal institucional para uso interno e externo com ações afirmativas, boas práticas e canais de comunicação sobre LGPD." />
+
+  <style>
+    :root{
+      --olive:#8D8D2D;
+      --olive-2:#7B7B27;
+      --bg:#f6f7f5;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --line:rgba(0,0,0,.10);
+      --shadow:0 14px 38px rgba(15,23,42,.10);
+      --radius:18px;
+      --radius-sm:12px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.35;
+    }
+
+    a{color:inherit; text-decoration:none;}
+    a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid rgba(141,141,45,.35); outline-offset:2px; border-radius:10px;}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
+
+    /* Topo */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(246,247,245,.86);
+      backdrop-filter:saturate(160%) blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .topbar{display:flex; align-items:center; gap:16px; padding:14px 0;}
+
+    .brand{display:flex; align-items:center; gap:14px; min-width:280px;}
+
+    .logo{
+      width:74px;
+      height:74px;
+      border-radius:14px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+      box-shadow:0 10px 24px rgba(141,141,45,.18);
+      overflow:hidden;
+    }
+
+    .logoImg{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .brand h1{font-size:14px; margin:0; font-weight:800; letter-spacing:.4px; text-transform:uppercase;}
+    .brand p{margin:4px 0 0; font-size:12px; color:var(--muted);}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      min-height:420px;
+      border-bottom:1px solid var(--line);
+      overflow:hidden;
+      background:
+        radial-gradient(900px 420px at 15% 30%, rgba(141,141,45,.28), transparent 55%),
+        radial-gradient(700px 420px at 90% 40%, rgba(17,24,39,.22), transparent 55%),
+        linear-gradient(120deg, rgba(17,24,39,.60), rgba(17,24,39,.30));
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.45));
+      pointer-events:none;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      /* Removido o efeito de “linhas” para não parecer estática de TV */
+      background:linear-gradient(90deg,
+        rgba(255,255,255,.05) 0,
+        rgba(255,255,255,0) 45%,
+        rgba(255,255,255,.04) 75%,
+        rgba(255,255,255,0) 100%
+      );
+      opacity:.18;
+      transform:skewX(-7deg);
+      pointer-events:none;
+    }
+
+    .heroContent{position:relative; padding:50px 0 22px;}
+
+    .heroGrid{display:grid; grid-template-columns: 1fr; gap:22px; align-items:stretch; justify-items:center;}
+
+    .heroCard{
+      background:rgba(17,24,39,.58);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:22px;
+      padding:26px;
+      box-shadow:0 18px 44px rgba(0,0,0,.20);
+      color:#fff;
+      text-align:center;
+      max-width:900px;
+      width:100%;
+    }
+
+    .heroCard h2{margin:0; font-size:34px; letter-spacing:.2px;}
+    .heroCard p{margin:12px auto 0; color:rgba(255,255,255,.86); font-size:14px; max-width:72ch;}
+
+    /* Cards principais */
+    .stripTitle{
+      position:relative;
+      margin-top:18px;
+      text-align:center;
+      color:rgba(255,255,255,.90);
+      font-weight:800;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+    }
+
+    .tiles{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:14px;
+      padding:18px 0 18px;
+    }
+
+    .tile{
+      background:rgba(141,141,45,.42);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 14px 34px rgba(0,0,0,.12);
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      min-height:120px;
+    }
+
+    .tileHead{padding:12px 12px 8px; display:flex; align-items:center; gap:10px;}
+
+    .tileHead .ic{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      background:rgba(0,0,0,.22);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+    }
+
+    .tileHead h4{margin:0; font-size:13px; letter-spacing:.2px;}
+
+    .tileBody{padding:0 12px 12px; display:flex; flex-direction:column; gap:10px;}
+    .tileBody p{margin:0; font-size:12px; color:rgba(255,255,255,.90); min-height:34px;}
+
+    .tileBody a{
+      margin-top:auto;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 10px;
+      border-radius:12px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      font-weight:800;
+      font-size:12px;
+    }
+
+    .tileBody a:hover{background:rgba(255,255,255,.20)}
+
+    /* Conteúdo */
+    main{padding:34px 0 56px;}
+
+    .section{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .section + .section{margin-top:18px;}
+
+    .sectionHead{display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;}
+
+    .sectionHead h3{margin:0; font-size:18px;}
+    .sectionHead p{margin:8px 0 0; color:var(--muted); font-size:13px; max-width:78ch;}
+
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
+
+    .box{
+      border:1px solid var(--line);
+      border-radius:var(--radius-sm);
+      padding:16px;
+      background:linear-gradient(180deg,#fff,rgba(141,141,45,.03));
+    }
+
+    .box h4{margin:0; font-size:14px;}
+    .box p{margin:10px 0 0; color:var(--muted); font-size:13px;}
+
+    .list{margin:10px 0 0; padding:0 0 0 18px; color:var(--muted); font-size:13px;}
+    .list li{margin:6px 0;}
+
+    /* Rodapé */
+    footer{border-top:1px solid var(--line); background:#fff;}
+
+    .foot{display:flex; gap:16px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; padding:18px 0;}
+    .foot small{color:var(--muted);}
+
+    /* Banner de cookies */
+    .cookie{
+      position:fixed;
+      left:14px;
+      right:14px;
+      bottom:14px;
+      z-index:60;
+      background:rgba(17,24,39,.92);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      padding:12px 12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 22px 60px rgba(0,0,0,.30);
+    }
+
+    .cookie p{margin:0; font-size:12px; color:rgba(255,255,255,.92);}
+    .cookieActions{display:flex; gap:10px; flex-wrap:wrap;}
+
+    .cookie .mini{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.10);
+      color:#fff;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .cookie .mini.accept{background:var(--olive); border-color:transparent;}
+
+    .float{position:fixed; right:18px; bottom:92px; z-index:55; display:grid; gap:10px;}
+
+    .float a{
+      width:56px;
+      height:56px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      background:#111827;
+      color:#fff;
+      box-shadow:0 16px 40px rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:900;
+      user-select:none;
+    }
+
+    /* Responsivo */
+    @media (max-width: 1060px){
+      .tiles{grid-template-columns:repeat(3,1fr);}
+      .brand{min-width:auto;}
+    }
+
+    @media (max-width: 740px){
+      .tiles{grid-template-columns:repeat(2,1fr);}
+      .grid2{grid-template-columns:1fr;}
+      .brand h1{font-size:13px;}
+      .heroCard h2{font-size:28px;}
+      .cookie{flex-direction:column; align-items:flex-start;}
+      .cookieActions{width:100%;}
+    }
+
+    @media (max-width: 420px){
+      .tiles{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand" aria-label="Identificação">
+          <div class="logo">
+            <img class="logoImg" src="logo23.png" alt="Logo do 23º Tabelião de Notas" />
+          </div>
+          <div>
+            <h1>Tabelião de Notas</h1>
+            <p>Canal institucional LGPD para uso interno e externo</p>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="wrap heroContent">
+      <div class="heroGrid">
+        <div class="heroCard">
+          <h2>Canal Institucional LGPD</h2>
+          <p>
+            Este é o canal institucional para validarmos as demandas necessárias em torno da LGPD, responder dúvidas, receber sugestões e solicitações e orientar sobre o tratamento de dados pessoais no âmbito da serventia.
+          </p>
+        </div>
+      </div>
+
+      <div class="stripTitle" aria-label="Área de serviços">Serviços on-line</div>
+
+      <div class="tiles" aria-label="Atalhos principais">
+        <article class="tile" aria-label="Ações afirmativas">
+          <div class="tileHead">
+            <div class="ic">✓</div>
+            <h4>Ações afirmativas</h4>
+          </div>
+          <div class="tileBody">
+            <p>Sistemas internos de segurança, criptografia, firewall, antivírus, controles de acesso e conscientização contínua com apoio de TI.</p>
+            <a href="#acoesConteudo">Abrir</a>
+          </div>
+        </article>
+
+        <article class="tile" aria-label="Boas práticas">
+          <div class="tileHead">
+            <div class="ic">i</div>
+            <h4>Boas práticas</h4>
+          </div>
+          <div class="tileBody">
+            <p>Cuidados com documentos, senhas, tela bloqueada, compartilhamento mínimo e uso dos meios oficiais do cartório.</p>
+            <a href="#boasConteudo">Abrir</a>
+          </div>
+        </article>
+
+        <article class="tile" aria-label="Direitos do titular">
+          <div class="tileHead">
+            <div class="ic">⚑</div>
+            <h4>Direitos do titular</h4>
+          </div>
+          <div class="tileBody">
+            <p>Atendimento aos direitos do titular conforme a LGPD, com canal oficial, validação de identidade e publicidade institucional nos limites legais.</p>
+            <a href="#direitosConteudo">Abrir</a>
+          </div>
+        </article>
+
+        <article class="tile" aria-label="Canal de comunicação">
+          <div class="tileHead">
+            <div class="ic">✉</div>
+            <h4>Canal de comunicação</h4>
+          </div>
+          <div class="tileBody">
+            <p>Canal institucional para dúvidas, sugestões, solicitações e comunicação de incidentes relacionados à LGPD.</p>
+            <a href="#canalConteudo">Abrir</a>
+          </div>
+        </article>
+
+        <article class="tile" aria-label="Políticas e documentos">
+          <div class="tileHead">
+            <div class="ic">▦</div>
+            <h4>Políticas e documentos</h4>
+          </div>
+          <div class="tileBody">
+            <p>Política de privacidade, diretrizes internas e informações essenciais sobre coleta, uso, compartilhamento e armazenamento.</p>
+            <a href="#docsConteudo">Abrir</a>
+          </div>
+        </article>
+
+        <article class="tile" aria-label="Treinamentos">
+          <div class="tileHead">
+            <div class="ic">★</div>
+            <h4>Treinamentos</h4>
+          </div>
+          <div class="tileBody">
+            <p>Cursos externos, materiais orientativos internos sobre normas e LGPD, indicação de palestras e canais de informação para atualização da equipe, incluindo semana interna da LGPD.</p>
+            <a href="#treinoConteudo">Abrir</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <section class="section" id="acoesConteudo" aria-label="Ações afirmativas">
+        <div class="sectionHead">
+          <div>
+            <h3>Ações afirmativas do cartório</h3>
+            <p>
+              Adotamos medidas técnicas, operacionais e de conscientização para proteger informações de usuários, clientes e colaboradores.
+            </p>
+          </div>
+        </div>
+
+        <div class="box">
+          <p style="margin:0; color:var(--muted); font-size:13px">
+            Adotamos diversas ações afirmativas com o objetivo de assegurar a boa prática e o uso correto das informações de nossos usuários, clientes e colaboradores.
+            <br /><br />
+            Entre essas medidas, destacam-se os sistemas internos de segurança, a criptografia de dados, os protocolos de firewall e os sistemas de antivírus, que contribuem para a proteção do ambiente digital, promovendo maior integridade das informações, prevenindo usos indevidos, auxiliando na identificação e eliminação de possíveis ameaças e colaborando com o monitoramento do uso dos sistemas.
+            <br /><br />
+            Além disso, contamos com o apoio de uma equipe de Tecnologia da Informação, que auxilia no aprimoramento contínuo de nossas medidas de segurança e colabora na implementação de protocolos internos de controle e proteção. Esses procedimentos buscam prevenir acessos indevidos por terceiros, reforçar a segurança no uso dos sistemas internos e controlar ações sensíveis, como downloads, que em diversas situações somente podem ser realizados com a devida autorização.
+            <br /><br />
+            Também disponibilizamos aos nossos colaboradores materiais de orientação e conscientização, com o objetivo de fortalecer as boas práticas no tratamento de dados e indicar os procedimentos adequados a serem observados no dia a dia. 
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="boasConteudo" aria-label="Boas práticas">
+        <div class="sectionHead">
+          <div>
+            <h3>Boas práticas de uso da LGPD no dia a dia</h3>
+            <p>
+              Orientações para reduzir a exposição de informações, reforçar a segurança no uso de sistemas e garantir o uso dos meios oficiais do cartório.
+            </p>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:14px">
+          <h4>Boas práticas</h4>
+          <ol class="list">
+            <li>Não deixe documentos virados de forma exposta sobre mesas, balcões ou impressoras.</li>
+            <li>Sempre que possível, posicione documentos no sentido inverso ou no vértice, de modo que o conteúdo não fique visível para terceiros.</li>
+            <li>Guarde documentos assim que finalizar o uso, evitando acúmulo de papéis no posto de trabalho.</li>
+            <li>Descarte documentos somente da forma adequada e prevista pelo cartório, nunca no lixo comum.</li>
+            <li>Compartilhe informações somente quando necessário e apenas o essencial para a atividade.</li>
+            <li>Tenha certeza das informações enviadas antes de compartilhar, incluindo destinatário, arquivo anexado e conteúdo.</li>
+            <li>Evite falar dados pessoais em voz alta em locais compartilhados ou com circulação de pessoas.</li>
+            <li>Não compartilhe senhas, tokens ou códigos de autenticação. Senha é pessoal e intransferível.</li>
+            <li>Mantenha senhas fortes e ative autenticação em dois fatores quando disponível.</li>
+            <li>Bloqueie a tela do computador sempre que se afastar, mesmo por poucos minutos.</li>
+            <li>Não deixe arquivos com dados pessoais abertos na tela quando houver atendimento ao público ou circulação de terceiros.</li>
+            <li>Evite salvar arquivos com dados pessoais em áreas não autorizadas, como área de trabalho, pendrive pessoal ou pastas locais sem padrão.</li>
+            <li>Ao receber documentos digitais, armazene somente nas pastas e sistemas oficiais definidos pelo cartório.</li>
+            <li>Utilize sempre os meios oficiais do cartório para envio, recebimento e registro de informações.</li>
+            <li>Utilize os meios oficiais do cartório.</li>
+            <li>Para dúvidas ou comunicação de ações, entre em contato com nosso canal institucional.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="direitosConteudo" aria-label="Direitos do titular">
+        <div class="sectionHead">
+          <div>
+            <h3>Direitos do titular</h3>
+            <p>
+              Informações sobre o exercício de direitos, canais de atendimento e esclarecimentos relacionados ao tratamento de dados pessoais.
+            </p>
+          </div>
+        </div>
+
+        <div class="box">
+          <p style="margin:0; color:var(--muted); font-size:13px">
+            O 23º Tabelião de Notas de São Paulo mantém medidas e canais destinados ao atendimento dos direitos dos titulares de dados pessoais, em conformidade com a Lei Geral de Proteção de Dados Pessoais, especialmente no que se refere aos direitos previstos nos artigos 18 e 20 da LGPD.
+            <br /><br />
+            O exercício desses direitos deve ocorrer mediante requerimento expresso do titular pelo e-mail <strong>lgpd@23tabeliao.com.br</strong>, sempre que possível, com atendimento imediato. Nos casos de confirmação da existência de tratamento e de acesso aos dados, a legislação prevê resposta simplificada imediata ou declaração completa.
+            <br /><br />
+            Contudo, é importante destacar que a atividade notarial e registral, de natureza extrajudicial, possui natureza pública por delegação do Poder Público, sendo exercida com a finalidade de garantir a publicidade, a autenticidade, a segurança e a eficácia dos atos jurídicos. Da mesma forma, os registros públicos são disciplinados para assegurar autenticidade, segurança e eficácia jurídica. Assim, embora os dados tratados possuam natureza pessoal e, em certos casos, privada, o assento registral está sujeito à publicidade institucional nos limites previstos em lei, e decorre do cumprimento de obrigação legal e do exercício regular das atribuições do serviço extrajudicial.
+            <br /><br />
+            Para solicitações relacionadas a dados pessoais, o titular poderá encaminhar seu pedido ao canal oficial de atendimento por meio do e-mail <strong>lgpd@23tabeliao.com.br</strong>. Para proteção das informações e prevenção de acessos indevidos, poderá ser necessária a validação da identidade do solicitante, a fim de confirmar que se trata do próprio titular.
+            <br /><br />
+            Os pedidos serão analisados com seriedade, segurança e observância da legislação aplicável. Sempre que possível, a resposta será prestada de forma célere. Nas situações que demandem análise documental, jurídica ou operacional mais aprofundada, o prazo de tratamento poderá ser maior, sem prejuízo da transparência e da busca pela solução no menor tempo possível, dentro dos parâmetros legais aplicáveis.
+            <br /><br />
+            Também é válido esclarecer que o canal institucional poderá ser utilizado para comunicações, orientações e esclarecimento de dúvidas relacionadas ao tratamento de dados pessoais no âmbito da serventia.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="canalConteudo" aria-label="Canal de comunicação">
+        <div class="sectionHead">
+          <div>
+            <h3>Fale com o canal LGPD</h3>
+            <p>
+              Use o e-mail institucional e o formulário para dúvidas, sugestões e comunicações.
+              Para incidentes, descreva o fato sem expor dados desnecessários e indique um contato para retorno.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h4>Contato e formulário</h4>
+            <p style="margin:0; color:var(--muted); font-size:13px">
+              E-mail: <a id="emailShow" href="#" style="font-weight:800">lgpd@23tabeliao.com.br</a>
+              <br />
+              Formulário: <a id="formsShow" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:800">https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=5fNxyMvuaUC4l7ehum70Zoh4xY-NxzdPnEu_tbt2CqhUNDZSUUs3WUNZS0wzVktKTFIyUkYxQ1lZUS4u</a>
+              <br /><br />
+              Importante: não envie dados pessoais desnecessários. Use apenas o mínimo necessário.
+            </p>
+          </div>
+
+          <div class="box">
+            <h4>O que escrever no contato</h4>
+            <ul class="list">
+              <li>Assunto: Dúvida, sugestão, melhoria ou incidente.</li>
+              <li>Descrição objetiva do ocorrido e área envolvida.</li>
+              <li>Horário aproximado e sistema ou canal utilizado.</li>
+              <li>Seu contato para retorno.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="docsConteudo" aria-label="Documentos">
+        <div class="sectionHead">
+          <div>
+            <h3>Políticas, documentos e materiais</h3>
+            <p>
+              Nesta área você encontra o essencial sobre a política de privacidade e as diretrizes internas relacionadas ao tratamento de dados pessoais.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h4>Essencial da política de privacidade</h4>
+            <ul class="list">
+              <li>Finalidade: execução segura e regular dos serviços notariais, com transparência e segurança jurídica.</li>
+              <li>Coleta: realizada para atender finalidades específicas, com foco no mínimo necessário.</li>
+              <li>Tratamento e proteção: medidas técnicas e organizacionais para reduzir riscos e prevenir usos indevidos.</li>
+              <li>Compartilhamento: ocorre quando houver base legal e necessidade vinculada às atribuições do serviço.</li>
+              <li>Armazenamento: segue os parâmetros legais e normativos aplicáveis à atividade extrajudicial.</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Referências e acesso</h4>
+            <ul class="list">
+              <li>Canal institucional: e-mail <strong>lgpd@23tabeliao.com.br</strong> e formulário institucional.</li>
+              <li>Direitos do titular: consulte a seção “Direitos do titular” para orientações e fluxo de atendimento.</li>
+              <li>Segurança: boas práticas e controles internos descritos na seção de ações afirmativas e boas práticas.</li>
+              <li>Revisões: documentos podem ser atualizados conforme necessidade de adequação normativa e operacional.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="treinoConteudo" aria-label="Treinamentos">
+        <div class="sectionHead">
+          <div>
+            <h3>Treinamentos e atualização</h3>
+            <p>
+              Oferecemos aos nossos funcionários cursos externos e materiais orientativos internos sobre normas e LGPD, além da indicação de palestras e canais de informação, com o objetivo de manter a equipe atualizada. Também realizamos a semana interna da LGPD.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h4>O que está incluído</h4>
+            <ul class="list">
+              <li>Cursos externos e capacitações periódicas.</li>
+              <li>Materiais orientativos internos sobre normas e LGPD.</li>
+              <li>Indicação de palestras e conteúdos de conscientização sobre LGPD.</li>
+              <li>Canais de informação para atualização contínua sobre o tema.</li>
+              <li>Semana interna da LGPD para reforço de cultura e boas práticas.</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Objetivo</h4>
+            <ul class="list">
+              <li>Padronizar procedimentos e reduzir riscos de exposição indevida de informações.</li>
+              <li>Reforçar o uso correto dos meios oficiais e a regra do mínimo necessário.</li>
+              <li>Orientar condutas diante de dúvidas, solicitações e incidentes.</li>
+              <li>Manter a equipe alinhada às diretrizes internas e às exigências aplicáveis.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <strong>23º Tabelião de Notas</strong>
+          <br />
+          <small>Canal institucional LGPD para uso interno e externo.</small>
+        </div>
+
+        <div>
+          <small>
+            Contato: <span id="emailFoot">lgpd@23tabeliao.com.br</span>
+            <br />
+            Formulário: <span id="formsFoot">https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=5fNxyMvuaUC4l7ehum70Zoh4xY-NxzdPnEu_tbt2CqhUNDZSUUs3WUNZS0wzVktKTFIyUkYxQ1lZUS4u</span>
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="float" aria-label="Botão flutuante">
+    <a href="#canalConteudo" title="Abrir canal">💬</a>
+  </div>
+
+  <div class="cookie" id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
+    <p>
+      Usamos cookies e tecnologias semelhantes para melhorar sua experiência.
+      Você pode aceitar ou recusar cookies não essenciais.
+    </p>
+    <div class="cookieActions">
+      <button class="mini" id="btnCookieNo" type="button">Recusar</button>
+      <button class="mini accept" id="btnCookieYes" type="button">Aceitar</button>
+    </div>
+  </div>
+
+  <script>
+    // Configurações: ajuste conforme necessário
+    const CANAL_EMAIL = "lgpd@23tabeliao.com.br";
+    const LINK_FORMS = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=5fNxyMvuaUC4l7ehum70Zoh4xY-NxzdPnEu_tbt2CqhUNDZSUUs3WUNZS0wzVktKTFIyUkYxQ1lZUS4u";
+
+    // Limpeza de placeholders visuais (caso algum texto residual como "$1"/"$3" apareça por cópia antiga)
+    document.addEventListener("DOMContentLoaded", () => {
+      const bad = /\$\d+/g;
+      document.querySelectorAll(".tileBody p").forEach((p) => {
+        p.textContent = p.textContent.replace(bad, "").trim();
+      });
+    });
+
+    // Ligações do canal
+    const emailShow = document.getElementById("emailShow");
+    const formsShow = document.getElementById("formsShow");
+    const emailFoot = document.getElementById("emailFoot");
+    const formsFoot = document.getElementById("formsFoot");
+
+    if (emailShow) emailShow.textContent = CANAL_EMAIL;
+    if (emailFoot) emailFoot.textContent = CANAL_EMAIL;
+    if (formsFoot) formsFoot.textContent = LINK_FORMS;
+    if (formsShow) formsShow.textContent = LINK_FORMS;
+
+    const assunto = encodeURIComponent("Canal LGPD | Dúvida, sugestão ou comunicação");
+    const corpo = encodeURIComponent(
+      "Olá,\n\n" +
+      "Escrevo por meio do Canal Institucional LGPD.\n" +
+      "Assunto: \n" +
+      "Descrição: \n" +
+      "Área envolvida: \n" +
+      "Contato para retorno: \n\n" +
+      "Observação: sem envio de dados desnecessários."
+    );
+
+    const mailto = `mailto:${CANAL_EMAIL}?subject=${assunto}&body=${corpo}`;
+
+    if (emailShow) {
+      emailShow.href = mailto;
+      emailShow.style.cursor = "pointer";
+      emailShow.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.location.href = mailto;
+      });
+    }
+
+    if (formsShow) {
+      formsShow.href = LINK_FORMS;
+      formsShow.target = "_blank";
+      formsShow.rel = "noopener noreferrer";
+    }
+
+    // Cookies
+    const banner = document.getElementById("cookieBanner");
+    const saved = localStorage.getItem("cookie_pref");
+    if (saved) banner.style.display = "none";
+
+    const yes = document.getElementById("btnCookieYes");
+    const no = document.getElementById("btnCookieNo");
+
+    if (yes) {
+      yes.addEventListener("click", () => {
+        localStorage.setItem("cookie_pref", "accept");
+        banner.style.display = "none";
+      });
+    }
+
+    if (no) {
+      no.addEventListener("click", () => {
+        localStorage.setItem("cookie_pref", "deny");
+        banner.style.display = "none";
+      });
+    }
+
+    // Testes simples (console)
+    console.assert(typeof CANAL_EMAIL === "string" && CANAL_EMAIL.includes("@"), "CANAL_EMAIL inválido");
+    console.assert(typeof LINK_FORMS === "string", "LINK_FORMS inválido");
+    console.assert(mailto.includes("mailto:"), "Link mailto não gerado corretamente");
+    console.assert(!document.querySelector(".tiles")?.textContent?.match(/\$\d+/), "Ainda existe placeholder ($1/$3) nos cards");
+    console.assert(!!document.querySelector('article.tile[aria-label="Boas práticas"]'), "Card de Boas práticas não encontrado");
+    console.assert(!!document.querySelector('article.tile[aria-label="Direitos do titular"]'), "Card de Direitos do titular não encontrado");
+    console.assert(!!document.querySelector('article.tile[aria-label="Treinamentos"]'), "Card de Treinamentos não encontrado");
+    console.assert(!!document.getElementById("boasConteudo"), "Seção #boasConteudo não encontrada");
+    console.assert(!!document.getElementById("direitosConteudo"), "Seção #direitosConteudo não encontrada");
+    console.assert(!!document.getElementById("docsConteudo"), "Seção #docsConteudo não encontrada");
+    console.assert(!!document.getElementById("treinoConteudo"), "Seção #treinoConteudo não encontrada");
+  </script>
+</body>
+</html>
